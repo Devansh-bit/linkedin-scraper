@@ -133,6 +133,43 @@ LinkedIn cookies expire at different rates:
 
 **Or install the Firefox extension** (`firefox-extension/`) for fully automatic updates — it pushes fresh cookies to `POST /refresh-cookies` every time you visit LinkedIn.
 
+## Roadmap
+
+This is a foundational service for **kgp-nexus** — a platform providing job-finding tools for IIT Kharagpur students. Planned work across four tracks:
+
+### Additional scrapers
+
+- [ ] **People search** — search LinkedIn by keyword, title, company, location; return paginated profile stubs
+- [ ] **Job postings** — scrape job listings by query/filters (title, company, location, date posted); extract JD, requirements, apply link
+- [ ] **Company pages** — headcount, industry, description, leadership, recent posts
+- [ ] **Bulk profile scrape** — accept an array of URLs, queue them all, stream results back as they complete
+- [ ] **Connection graph** — given a profile, return 1st/2nd-degree connections (for warm intro mapping)
+- [ ] **Alumni finder** — search for IIT KGP alumni at a given company (people search + filter by school)
+
+### Multi-user & auth
+
+- [ ] **User accounts** — each student gets their own API key; usage tracked per user
+- [ ] **Per-user cookie storage** — each user brings their own LinkedIn session; no shared throwaway account
+- [ ] **OAuth login** — sign in with Google (institute email `@iitkgp.ac.in` restriction) instead of manually managed API keys
+- [ ] **Rate limiting per user** — fair-use quotas so one user can't starve others
+- [ ] **Admin dashboard** — view active users, cache stats, queue depth, cookie health
+
+### API & platform
+
+- [ ] **Webhook support** — `POST /scrape` accepts a `callback_url`; result POSTed asynchronously when ready
+- [ ] **Batch endpoint** — `POST /scrape/batch` accepts up to 50 URLs, returns job ID for polling
+- [ ] **Cache invalidation rules** — configurable TTL per profile type (e.g. shorter for job postings)
+- [ ] **OpenAPI spec** — machine-readable API docs for easy integration from n8n, frontend, other services
+- [ ] **SDKs** — thin JS/Python clients wrapping the REST API
+
+### Student-facing features (kgp-nexus)
+
+- [ ] **Referral mapper** — given a target company, find KGP alumni there and surface warm intro paths
+- [ ] **JD parser** — extract required skills, experience level, and keywords from a job description
+- [ ] **Resume gap analyzer** — compare a student's LinkedIn profile against a JD; surface missing keywords
+- [ ] **Cold email generator** — compose personalised outreach using scraped profile + job context (n8n integration)
+- [ ] **Job alert bot** — monitor saved searches, notify via Telegram/email when new postings match
+
 ## Firefox extension
 
 Located in `firefox-extension/`. Automatically keeps the scraper's cookies up to date.
