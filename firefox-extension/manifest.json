@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "LinkedIn Cookie Sync",
+  "version": "1.0",
+  "description": "Auto-pushes LinkedIn cookies to the scraper service on every LinkedIn visit",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "linkedin-cookie-sync@exempl4r.xyz"
+    }
+  },
+  "permissions": [
+    "cookies",
+    "tabs",
+    "*://*.linkedin.com/*",
+    "https://scraper.exempl4r.xyz/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  }
+}
